@@ -1,0 +1,1221 @@
+<!DOCTYPE html>
+<html lang="fr-CA">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz : L'état de santé de votre couple | Lidy Williams Coaching</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --or: #D4AF37;
+            --or-clair: #E8C963;
+            --or-fonce: #B8960C;
+            --rouge: #E21D1B;
+            --rouge-fonce: #B81614;
+            --noir: #0a0a0a;
+            --noir-light: #1a1a1a;
+            --blanc: #ffffff;
+            --vert: #2ECC71;
+            --orange: #F39C12;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Montserrat", sans-serif;
+            background: linear-gradient(135deg, var(--noir) 0%, var(--noir-light) 50%, var(--noir) 100%);
+            color: var(--blanc);
+            min-height: 100vh;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 700px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        /* Header */
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .logo {
+            height: 60px;
+            margin-bottom: 25px;
+        }
+
+        .main-title {
+            font-family: "Great Vibes", cursive;
+            font-size: 3rem;
+            background: linear-gradient(135deg, #BF953F 0%, #FCF6BA 25%, #D4AF37 50%, #FCF6BA 75%, #BF953F 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            font-family: "Playfair Display", serif;
+            font-size: 1.3rem;
+            color: rgba(255,255,255,0.8);
+            font-style: italic;
+        }
+
+        /* Intro Section */
+        .intro {
+            background: linear-gradient(145deg, rgba(255,255,255,0.05) 0%, rgba(255,255,255,0.02) 100%);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 40px;
+            text-align: center;
+        }
+
+        .intro p {
+            font-size: 1rem;
+            color: rgba(255,255,255,0.85);
+            margin-bottom: 15px;
+        }
+
+        .intro p:last-child {
+            margin-bottom: 0;
+        }
+
+        .intro strong {
+            color: var(--or);
+        }
+
+        .intro-note {
+            font-size: 0.9rem;
+            color: rgba(255,255,255,0.6);
+            font-style: italic;
+        }
+
+        /* Progress Bar */
+        .progress-container {
+            margin-bottom: 30px;
+        }
+
+        .progress-text {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            font-size: 0.85rem;
+            color: rgba(255,255,255,0.6);
+        }
+
+        .progress-bar {
+            height: 8px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--or) 0%, var(--or-clair) 100%);
+            border-radius: 10px;
+            transition: width 0.5s ease;
+            width: 0%;
+        }
+
+        /* Question Card */
+        .question-card {
+            background: linear-gradient(145deg, rgba(255,255,255,0.05) 0%, rgba(255,255,255,0.02) 100%);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            border-radius: 25px;
+            padding: 40px 30px;
+            margin-bottom: 30px;
+            display: none;
+        }
+
+        .question-card.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .question-number {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--or) 0%, var(--or-fonce) 100%);
+            color: var(--noir);
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            margin-bottom: 20px;
+        }
+
+        .question-category {
+            font-size: 0.85rem;
+            color: var(--or);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 15px;
+        }
+
+        .question-text {
+            font-family: "Playfair Display", serif;
+            font-size: 1.4rem;
+            color: var(--blanc);
+            margin-bottom: 30px;
+            line-height: 1.5;
+        }
+
+        /* Options */
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .option {
+            background: rgba(255,255,255,0.03);
+            border: 2px solid rgba(255,255,255,0.1);
+            border-radius: 15px;
+            padding: 18px 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .option:hover {
+            border-color: var(--or);
+            background: rgba(212, 175, 55, 0.1);
+            transform: translateX(5px);
+        }
+
+        .option.selected {
+            border-color: var(--or);
+            background: rgba(212, 175, 55, 0.15);
+        }
+
+        .option-circle {
+            width: 24px;
+            height: 24px;
+            border: 2px solid rgba(255,255,255,0.3);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            transition: all 0.3s ease;
+        }
+
+        .option.selected .option-circle {
+            border-color: var(--or);
+            background: var(--or);
+        }
+
+        .option.selected .option-circle::after {
+            content: "✓";
+            color: var(--noir);
+            font-size: 14px;
+            font-weight: 700;
+        }
+
+        .option-text {
+            font-size: 1rem;
+            color: rgba(255,255,255,0.9);
+        }
+
+        /* Navigation */
+        .navigation {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+        }
+
+        .btn {
+            padding: 16px 35px;
+            border-radius: 30px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn-secondary {
+            background: transparent;
+            border: 2px solid rgba(255,255,255,0.3);
+            color: rgba(255,255,255,0.7);
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--blanc);
+            color: var(--blanc);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--or) 0%, var(--or-fonce) 100%);
+            color: var(--noir);
+            box-shadow: 0 10px 30px rgba(212, 175, 55, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(212, 175, 55, 0.4);
+        }
+
+        .btn-primary:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        .btn-start {
+            background: linear-gradient(135deg, var(--rouge) 0%, var(--rouge-fonce) 100%);
+            color: var(--blanc);
+            padding: 20px 50px;
+            font-size: 1.1rem;
+            box-shadow: 0 10px 30px rgba(226, 29, 27, 0.3);
+        }
+
+        .btn-start:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(226, 29, 27, 0.4);
+        }
+
+        /* Results Section */
+        .results {
+            display: none;
+            text-align: center;
+        }
+
+        .results.active {
+            display: block;
+            animation: fadeIn 0.8s ease;
+        }
+
+        .results-card {
+            background: linear-gradient(145deg, rgba(255,255,255,0.05) 0%, rgba(255,255,255,0.02) 100%);
+            border: 2px solid rgba(212, 175, 55, 0.5);
+            border-radius: 30px;
+            padding: 50px 40px;
+            margin-bottom: 30px;
+        }
+
+        .score-circle {
+            width: 180px;
+            height: 180px;
+            margin: 0 auto 30px;
+            position: relative;
+        }
+
+        .score-circle svg {
+            transform: rotate(-90deg);
+            width: 100%;
+            height: 100%;
+        }
+
+        .score-circle circle {
+            fill: none;
+            stroke-width: 10;
+        }
+
+        .score-circle .bg {
+            stroke: rgba(255,255,255,0.1);
+        }
+
+        .score-circle .progress {
+            stroke-linecap: round;
+            transition: stroke-dashoffset 1.5s ease;
+        }
+
+        .score-value {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+        }
+
+        .score-number {
+            font-size: 3.5rem;
+            font-weight: 700;
+            color: var(--or);
+            line-height: 1;
+        }
+
+        .score-total {
+            font-size: 1rem;
+            color: rgba(255,255,255,0.5);
+        }
+
+        .result-title {
+            font-family: "Great Vibes", cursive;
+            font-size: 2.8rem;
+            margin-bottom: 15px;
+        }
+
+        .result-subtitle {
+            font-family: "Playfair Display", serif;
+            font-size: 1.2rem;
+            color: rgba(255,255,255,0.8);
+            margin-bottom: 25px;
+        }
+
+        .result-description {
+            font-size: 1rem;
+            color: rgba(255,255,255,0.85);
+            line-height: 1.8;
+            margin-bottom: 30px;
+            text-align: left;
+        }
+
+        /* Category Scores */
+        .category-scores {
+            margin: 30px 0;
+            text-align: left;
+        }
+
+        .category-scores h4 {
+            font-size: 1rem;
+            color: var(--or);
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            text-align: center;
+        }
+
+        .category-item {
+            margin-bottom: 20px;
+        }
+
+        .category-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+        }
+
+        .category-name {
+            font-size: 0.95rem;
+            color: rgba(255,255,255,0.9);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .category-score {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--or);
+        }
+
+        .category-bar {
+            height: 8px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .category-fill {
+            height: 100%;
+            border-radius: 10px;
+            transition: width 1s ease;
+        }
+
+        /* Recommendations */
+        .recommendations {
+            background: rgba(0,0,0,0.3);
+            border-radius: 20px;
+            padding: 30px;
+            margin-top: 30px;
+            text-align: left;
+        }
+
+        .recommendations h4 {
+            font-family: "Great Vibes", cursive;
+            font-size: 2rem;
+            color: var(--or);
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .recommendation-item {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 15px;
+            padding: 15px;
+            background: rgba(255,255,255,0.03);
+            border-radius: 12px;
+            border-left: 3px solid var(--or);
+        }
+
+        .recommendation-icon {
+            font-size: 1.5rem;
+            flex-shrink: 0;
+        }
+
+        .recommendation-text {
+            font-size: 0.95rem;
+            color: rgba(255,255,255,0.85);
+        }
+
+        .recommendation-text strong {
+            color: var(--or);
+        }
+
+        /* CTA Section */
+        .cta-section {
+            background: linear-gradient(135deg, var(--rouge) 0%, var(--rouge-fonce) 100%);
+            border-radius: 25px;
+            padding: 40px 30px;
+            margin-top: 40px;
+            text-align: center;
+        }
+
+        .cta-section h3 {
+            font-family: "Great Vibes", cursive;
+            font-size: 2.2rem;
+            color: var(--blanc);
+            margin-bottom: 15px;
+        }
+
+        .cta-section p {
+            font-size: 1rem;
+            color: rgba(255,255,255,0.9);
+            margin-bottom: 25px;
+        }
+
+        .cta-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            background: linear-gradient(135deg, var(--or) 0%, var(--or-fonce) 100%);
+            color: var(--noir);
+            padding: 18px 45px;
+            border-radius: 30px;
+            font-size: 1rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            text-decoration: none;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            transition: all 0.3s ease;
+        }
+
+        .cta-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.4);
+        }
+
+        /* Restart Button */
+        .restart-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: transparent;
+            border: 2px solid rgba(255,255,255,0.3);
+            color: rgba(255,255,255,0.7);
+            padding: 14px 30px;
+            border-radius: 30px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 20px;
+        }
+
+        .restart-btn:hover {
+            border-color: var(--blanc);
+            color: var(--blanc);
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            margin-top: 50px;
+            padding-top: 30px;
+            border-top: 1px solid rgba(212, 175, 55, 0.2);
+        }
+
+        .footer-tagline {
+            font-family: "Great Vibes", cursive;
+            font-size: 2rem;
+            color: var(--or);
+            margin-bottom: 5px;
+        }
+
+        .footer-name {
+            font-size: 0.85rem;
+            color: rgba(255,255,255,0.5);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .footer-link {
+            display: inline-block;
+            margin-top: 15px;
+            color: var(--or);
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: color 0.3s ease;
+        }
+
+        .footer-link:hover {
+            color: var(--or-clair);
+        }
+
+        /* Responsive */
+        @media (max-width: 600px) {
+            .container {
+                padding: 30px 15px;
+            }
+
+            .main-title {
+                font-size: 2.3rem;
+            }
+
+            .subtitle {
+                font-size: 1.1rem;
+            }
+
+            .question-card {
+                padding: 30px 20px;
+            }
+
+            .question-text {
+                font-size: 1.2rem;
+            }
+
+            .option {
+                padding: 15px 18px;
+            }
+
+            .btn {
+                padding: 14px 25px;
+                font-size: 0.85rem;
+            }
+
+            .results-card {
+                padding: 35px 25px;
+            }
+
+            .score-circle {
+                width: 150px;
+                height: 150px;
+            }
+
+            .score-number {
+                font-size: 2.8rem;
+            }
+
+            .result-title {
+                font-size: 2.2rem;
+            }
+
+            .cta-section {
+                padding: 30px 20px;
+            }
+
+            .cta-section h3 {
+                font-size: 1.8rem;
+            }
+
+            .cta-btn {
+                padding: 16px 35px;
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <img src="https://www.lidywilliams-coaching.com/incms_files/filebrowser/cache/Logo_Officiel-2_d70dbd2d62b211d5736caadc2220cd47.png" alt="Logo Lidy Williams Coaching" class="logo">
+            <h1 class="main-title">L'état de santé de votre couple</h1>
+            <p class="subtitle">Découvrez où vous en êtes en 12 questions</p>
+        </header>
+
+        <!-- Intro Section -->
+        <section class="intro" id="intro">
+            <p>Ce quiz vous permettra d'évaluer <strong>5 piliers essentiels</strong> de votre relation :</p>
+            <p>💬 Communication • 💚 Confiance • 🔥 Intimité • 🤝 Complicité • 🌱 Vision commune</p>
+            <p class="intro-note">Répondez honnêtement pour obtenir un résultat personnalisé et des recommandations adaptées à votre situation.</p>
+            <br>
+            <button class="btn btn-start" onclick="startQuiz()">
+                Commencer le quiz →
+            </button>
+        </section>
+
+        <!-- Quiz Section -->
+        <section class="quiz" id="quiz" style="display: none;">
+            <!-- Progress -->
+            <div class="progress-container">
+                <div class="progress-text">
+                    <span id="progress-label">Question 1 sur 12</span>
+                    <span id="progress-percent">0%</span>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progress-fill"></div>
+                </div>
+            </div>
+
+            <!-- Questions will be inserted here -->
+            <div id="questions-container"></div>
+
+            <!-- Navigation -->
+            <div class="navigation">
+                <button class="btn btn-secondary" id="btn-prev" onclick="prevQuestion()" style="visibility: hidden;">
+                    ← Précédent
+                </button>
+                <button class="btn btn-primary" id="btn-next" onclick="nextQuestion()" disabled>
+                    Suivant →
+                </button>
+            </div>
+        </section>
+
+        <!-- Results Section -->
+        <section class="results" id="results">
+            <div class="results-card">
+                <div class="score-circle">
+                    <svg viewBox="0 0 100 100">
+                        <circle class="bg" cx="50" cy="50" r="45"></circle>
+                        <circle class="progress" id="score-progress" cx="50" cy="50" r="45" stroke-dasharray="283" stroke-dashoffset="283"></circle>
+                    </svg>
+                    <div class="score-value">
+                        <div class="score-number" id="score-number">0</div>
+                        <div class="score-total">/ 60</div>
+                    </div>
+                </div>
+
+                <h2 class="result-title" id="result-title">Votre résultat</h2>
+                <p class="result-subtitle" id="result-subtitle">Sous-titre du résultat</p>
+                <div class="result-description" id="result-description">
+                    Description détaillée...
+                </div>
+
+                <!-- Category Scores -->
+                <div class="category-scores">
+                    <h4>Vos scores par pilier</h4>
+                    <div id="category-bars"></div>
+                </div>
+
+                <!-- Recommendations -->
+                <div class="recommendations">
+                    <h4>Mes recommandations</h4>
+                    <div id="recommendations-list"></div>
+                </div>
+            </div>
+
+            <!-- CTA -->
+            <div class="cta-section">
+                <h3>Prêt·e à aller plus loin ?</h3>
+                <p>Mes formations vous accompagnent pas à pas pour transformer votre couple.</p>
+                <a href="https://www.lidywilliams-coaching.com/formation/" class="cta-btn">
+                    Découvrir les formations →
+                </a>
+            </div>
+
+            <button class="restart-btn" onclick="restartQuiz()">
+                🔄 Refaire le quiz
+            </button>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p class="footer-tagline">Créer son couple émancipé</p>
+            <p class="footer-name">Lidy Williams Coaching</p>
+            <a href="https://www.lidywilliams-coaching.com" class="footer-link" target="_blank">www.lidywilliams-coaching.com</a>
+        </footer>
+    </div>
+
+    <script>
+        // Questions data
+        var questions = [
+            {
+                category: "Communication",
+                icon: "💬",
+                question: "Quand vous avez un désaccord, comment se passe généralement la discussion ?",
+                options: [
+                    { text: "On évite le sujet ou ça finit en dispute", points: 1 },
+                    { text: "On en parle mais on tourne en rond", points: 2 },
+                    { text: "On arrive à s'exprimer mais c'est difficile", points: 3 },
+                    { text: "On communique calmement et on trouve des solutions", points: 4 },
+                    { text: "On a des discussions profondes et constructives", points: 5 }
+                ]
+            },
+            {
+                category: "Communication",
+                icon: "💬",
+                question: "Vous sentez-vous libre d'exprimer vos besoins et vos émotions à votre partenaire ?",
+                options: [
+                    { text: "Non, j'ai peur de sa réaction", points: 1 },
+                    { text: "Rarement, je garde beaucoup pour moi", points: 2 },
+                    { text: "Parfois, selon les sujets", points: 3 },
+                    { text: "Oui, la plupart du temps", points: 4 },
+                    { text: "Toujours, je me sens totalement en confiance", points: 5 }
+                ]
+            },
+            {
+                category: "Confiance",
+                icon: "💚",
+                question: "Quel est votre niveau de confiance envers votre partenaire ?",
+                options: [
+                    { text: "Je doute souvent de sa sincérité", points: 1 },
+                    { text: "J'ai des doutes réguliers", points: 2 },
+                    { text: "Je lui fais confiance mais avec des réserves", points: 3 },
+                    { text: "Je lui fais confiance dans la plupart des situations", points: 4 },
+                    { text: "J'ai une confiance totale et absolue", points: 5 }
+                ]
+            },
+            {
+                category: "Confiance",
+                icon: "💚",
+                question: "Comment réagissez-vous quand votre partenaire passe du temps sans vous ?",
+                options: [
+                    { text: "Je suis anxieux·se et j'ai besoin de savoir ce qu'il/elle fait", points: 1 },
+                    { text: "Je me sens un peu inquiet·e", points: 2 },
+                    { text: "Ça dépend des situations", points: 3 },
+                    { text: "Je suis à l'aise, chacun a besoin de son espace", points: 4 },
+                    { text: "Je trouve ça sain et je profite aussi de mon temps", points: 5 }
+                ]
+            },
+            {
+                category: "Intimité",
+                icon: "🔥",
+                question: "Comment décririez-vous votre vie intime actuelle ?",
+                options: [
+                    { text: "Quasi inexistante ou source de tension", points: 1 },
+                    { text: "Routinière et peu satisfaisante", points: 2 },
+                    { text: "Correcte mais pourrait être mieux", points: 3 },
+                    { text: "Satisfaisante pour nous deux", points: 4 },
+                    { text: "Épanouissante et complice", points: 5 }
+                ]
+            },
+            {
+                category: "Intimité",
+                icon: "🔥",
+                question: "Parlez-vous ouvertement de vos désirs et fantasmes ?",
+                options: [
+                    { text: "Jamais, c'est un sujet tabou", points: 1 },
+                    { text: "Très rarement et avec gêne", points: 2 },
+                    { text: "Parfois, quand l'occasion se présente", points: 3 },
+                    { text: "Régulièrement, on est assez ouverts", points: 4 },
+                    { text: "Toujours, on explore ensemble sans jugement", points: 5 }
+                ]
+            },
+            {
+                category: "Complicité",
+                icon: "🤝",
+                question: "À quelle fréquence partagez-vous des moments de qualité ensemble ?",
+                options: [
+                    { text: "Presque jamais, on vit comme des colocataires", points: 1 },
+                    { text: "Rarement, la routine a pris le dessus", points: 2 },
+                    { text: "De temps en temps quand on trouve le temps", points: 3 },
+                    { text: "Régulièrement, on fait attention à ça", points: 4 },
+                    { text: "Très souvent, c'est notre priorité", points: 5 }
+                ]
+            },
+            {
+                category: "Complicité",
+                icon: "🤝",
+                question: "Riez-vous souvent ensemble ?",
+                options: [
+                    { text: "Non, l'ambiance est plutôt lourde", points: 1 },
+                    { text: "Rarement, on a perdu cette légèreté", points: 2 },
+                    { text: "Parfois, lors de bons moments", points: 3 },
+                    { text: "Souvent, on partage le même humour", points: 4 },
+                    { text: "Tout le temps, c'est notre force", points: 5 }
+                ]
+            },
+            {
+                category: "Vision commune",
+                icon: "🌱",
+                question: "Êtes-vous alignés sur vos projets de vie à long terme ?",
+                options: [
+                    { text: "Non, on a des visions très différentes", points: 1 },
+                    { text: "Pas vraiment, on n'en parle pas", points: 2 },
+                    { text: "Sur certains points oui, d'autres non", points: 3 },
+                    { text: "Globalement oui, avec quelques ajustements", points: 4 },
+                    { text: "Complètement, on construit ensemble", points: 5 }
+                ]
+            },
+            {
+                category: "Vision commune",
+                icon: "🌱",
+                question: "Comment gérez-vous les décisions importantes en couple ?",
+                options: [
+                    { text: "C'est souvent source de conflit", points: 1 },
+                    { text: "Un·e de nous décide généralement seul·e", points: 2 },
+                    { text: "On essaie de se consulter mais c'est compliqué", points: 3 },
+                    { text: "On en discute et on trouve un compromis", points: 4 },
+                    { text: "On décide ensemble, c'est un vrai partenariat", points: 5 }
+                ]
+            },
+            {
+                category: "Satisfaction globale",
+                icon: "💕",
+                question: "Sur une échelle, à quel point êtes-vous heureux·se dans votre couple ?",
+                options: [
+                    { text: "Pas du tout heureux·se, je songe à partir", points: 1 },
+                    { text: "Peu heureux·se, beaucoup de choses à améliorer", points: 2 },
+                    { text: "Moyennement, il y a du bon et du moins bon", points: 3 },
+                    { text: "Plutôt heureux·se, quelques ajustements à faire", points: 4 },
+                    { text: "Très heureux·se, je me sens épanoui·e", points: 5 }
+                ]
+            },
+            {
+                category: "Engagement",
+                icon: "✨",
+                question: "Êtes-vous prêt·e à investir du temps et de l'énergie pour améliorer votre relation ?",
+                options: [
+                    { text: "Non, je ne suis plus sûr·e de vouloir continuer", points: 1 },
+                    { text: "Je ne sais pas, je suis découragé·e", points: 2 },
+                    { text: "Peut-être, si je vois que ça peut changer", points: 3 },
+                    { text: "Oui, je veux que ça fonctionne", points: 4 },
+                    { text: "Absolument, je suis motivé·e à 100%", points: 5 }
+                ]
+            }
+        ];
+
+        var currentQuestion = 0;
+        var answers = [];
+        var categoryScores = {
+            "Communication": { score: 0, max: 10, color: "#3498DB" },
+            "Confiance": { score: 0, max: 10, color: "#2ECC71" },
+            "Intimité": { score: 0, max: 10, color: "#E74C3C" },
+            "Complicité": { score: 0, max: 10, color: "#F39C12" },
+            "Vision commune": { score: 0, max: 10, color: "#9B59B6" },
+            "Satisfaction globale": { score: 0, max: 5, color: "#E91E63" },
+            "Engagement": { score: 0, max: 5, color: "#D4AF37" }
+        };
+
+        function startQuiz() {
+            document.getElementById("intro").style.display = "none";
+            document.getElementById("quiz").style.display = "block";
+            renderQuestions();
+            showQuestion(0);
+        }
+
+        function renderQuestions() {
+            var container = document.getElementById("questions-container");
+            var html = "";
+
+            for (var i = 0; i < questions.length; i++) {
+                var q = questions[i];
+                html += "<div class=\"question-card\" id=\"question-" + i + "\">";
+                html += "<span class=\"question-number\">Question " + (i + 1) + " / " + questions.length + "</span>";
+                html += "<p class=\"question-category\">" + q.icon + " " + q.category + "</p>";
+                html += "<h2 class=\"question-text\">" + q.question + "</h2>";
+                html += "<div class=\"options\">";
+
+                for (var j = 0; j < q.options.length; j++) {
+                    html += "<div class=\"option\" onclick=\"selectOption(" + i + ", " + j + ")\" id=\"option-" + i + "-" + j + "\">";
+                    html += "<span class=\"option-circle\"></span>";
+                    html += "<span class=\"option-text\">" + q.options[j].text + "</span>";
+                    html += "</div>";
+                }
+
+                html += "</div></div>";
+            }
+
+            container.innerHTML = html;
+        }
+
+        function showQuestion(index) {
+            // Hide all questions
+            var cards = document.querySelectorAll(".question-card");
+            for (var i = 0; i < cards.length; i++) {
+                cards[i].classList.remove("active");
+            }
+
+            // Show current question
+            document.getElementById("question-" + index).classList.add("active");
+
+            // Update progress
+            var percent = Math.round((index / questions.length) * 100);
+            document.getElementById("progress-label").textContent = "Question " + (index + 1) + " sur " + questions.length;
+            document.getElementById("progress-percent").textContent = percent + "%";
+            document.getElementById("progress-fill").style.width = percent + "%";
+
+            // Update navigation
+            document.getElementById("btn-prev").style.visibility = index === 0 ? "hidden" : "visible";
+
+            if (index === questions.length - 1) {
+                document.getElementById("btn-next").textContent = "Voir mes résultats →";
+            } else {
+                document.getElementById("btn-next").innerHTML = "Suivant →";
+            }
+
+            // Check if answered
+            document.getElementById("btn-next").disabled = answers[index] === undefined;
+        }
+
+        function selectOption(questionIndex, optionIndex) {
+            // Remove previous selection
+            var options = document.querySelectorAll("#question-" + questionIndex + " .option");
+            for (var i = 0; i < options.length; i++) {
+                options[i].classList.remove("selected");
+            }
+
+            // Add selection
+            document.getElementById("option-" + questionIndex + "-" + optionIndex).classList.add("selected");
+
+            // Save answer
+            answers[questionIndex] = {
+                category: questions[questionIndex].category,
+                points: questions[questionIndex].options[optionIndex].points
+            };
+
+            // Enable next button
+            document.getElementById("btn-next").disabled = false;
+        }
+
+        function nextQuestion() {
+            if (currentQuestion < questions.length - 1) {
+                currentQuestion++;
+                showQuestion(currentQuestion);
+            } else {
+                showResults();
+            }
+        }
+
+        function prevQuestion() {
+            if (currentQuestion > 0) {
+                currentQuestion--;
+                showQuestion(currentQuestion);
+            }
+        }
+
+        function showResults() {
+            document.getElementById("quiz").style.display = "none";
+            document.getElementById("results").classList.add("active");
+
+            // Calculate scores
+            var totalScore = 0;
+
+            // Reset category scores
+            for (var cat in categoryScores) {
+                categoryScores[cat].score = 0;
+            }
+
+            // Sum up scores
+            for (var i = 0; i < answers.length; i++) {
+                totalScore += answers[i].points;
+                categoryScores[answers[i].category].score += answers[i].points;
+            }
+
+            // Animate score
+            animateScore(totalScore);
+
+            // Show category bars
+            showCategoryBars();
+
+            // Show result text
+            showResultText(totalScore);
+
+            // Show recommendations
+            showRecommendations(totalScore);
+        }
+
+        function animateScore(score) {
+            var scoreEl = document.getElementById("score-number");
+            var progressEl = document.getElementById("score-progress");
+            var maxScore = 60;
+            var percentage = score / maxScore;
+            var circumference = 283;
+            var offset = circumference - (percentage * circumference);
+
+            // Set color based on score
+            var color = "#E21D1B";
+            if (score >= 48) color = "#2ECC71";
+            else if (score >= 36) color = "#D4AF37";
+            else if (score >= 24) color = "#F39C12";
+
+            progressEl.style.stroke = color;
+
+            // Animate
+            var current = 0;
+            var interval = setInterval(function() {
+                if (current >= score) {
+                    clearInterval(interval);
+                } else {
+                    current++;
+                    scoreEl.textContent = current;
+                    var currentOffset = circumference - ((current / maxScore) * circumference);
+                    progressEl.style.strokeDashoffset = currentOffset;
+                }
+            }, 30);
+        }
+
+        function showCategoryBars() {
+            var container = document.getElementById("category-bars");
+            var html = "";
+
+            var mainCategories = ["Communication", "Confiance", "Intimité", "Complicité", "Vision commune"];
+
+            for (var i = 0; i < mainCategories.length; i++) {
+                var cat = mainCategories[i];
+                var data = categoryScores[cat];
+                var percentage = (data.score / data.max) * 100;
+
+                html += "<div class=\"category-item\">";
+                html += "<div class=\"category-header\">";
+                html += "<span class=\"category-name\">" + getCategoryIcon(cat) + " " + cat + "</span>";
+                html += "<span class=\"category-score\">" + data.score + "/" + data.max + "</span>";
+                html += "</div>";
+                html += "<div class=\"category-bar\">";
+                html += "<div class=\"category-fill\" style=\"width: " + percentage + "%; background: " + data.color + ";\"></div>";
+                html += "</div></div>";
+            }
+
+            container.innerHTML = html;
+        }
+
+        function getCategoryIcon(category) {
+            var icons = {
+                "Communication": "💬",
+                "Confiance": "💚",
+                "Intimité": "🔥",
+                "Complicité": "🤝",
+                "Vision commune": "🌱"
+            };
+            return icons[category] || "✨";
+        }
+
+        function showResultText(score) {
+            var title, subtitle, description;
+
+            if (score >= 48) {
+                title = "Couple Épanoui";
+                subtitle = "Félicitations ! Votre relation est solide";
+                description = "Votre couple repose sur des bases saines : communication ouverte, confiance mutuelle et complicité. Vous avez su créer une relation équilibrée où chacun trouve sa place.<br><br>Continuez à cultiver ces forces et restez attentifs aux petits signes pour maintenir cette belle dynamique. Même les couples heureux peuvent bénéficier de nouveaux outils pour aller encore plus loin.";
+            } else if (score >= 36) {
+                title = "Couple Prometteur";
+                subtitle = "Vous avez de bonnes bases à renforcer";
+                description = "Votre relation a du potentiel ! Vous partagez de beaux moments mais certains aspects méritent votre attention. C'est le moment idéal pour consolider vos acquis et travailler sur les points à améliorer.<br><br>Avec les bons outils et un peu d'investissement, votre couple peut vraiment s'épanouir et atteindre un nouveau niveau de complicité.";
+            } else if (score >= 24) {
+                title = "Couple en Transition";
+                subtitle = "Des défis à relever ensemble";
+                description = "Votre couple traverse une période qui demande attention et engagement. Plusieurs piliers de votre relation nécessitent un travail ciblé pour retrouver l'équilibre.<br><br>La bonne nouvelle ? Vous avez fait ce quiz, ce qui montre votre volonté d'améliorer les choses. Avec les bonnes stratégies, vous pouvez transformer ces défis en opportunités de croissance.";
+            } else {
+                title = "Couple en Difficulté";
+                subtitle = "Il est temps d'agir";
+                description = "Votre relation traverse une période difficile et plusieurs fondements du couple sont fragilisés. Ce résultat n'est pas une fatalité — c'est un signal d'alarme qui vous invite à agir.<br><br>Un accompagnement structuré peut vous aider à reconstruire les bases de votre relation, à condition que les deux partenaires soient prêts à s'investir. Le changement est possible.";
+            }
+
+            document.getElementById("result-title").textContent = title;
+            document.getElementById("result-title").style.color = score >= 48 ? "#2ECC71" : score >= 36 ? "#D4AF37" : score >= 24 ? "#F39C12" : "#E21D1B";
+            document.getElementById("result-subtitle").textContent = subtitle;
+            document.getElementById("result-description").innerHTML = description;
+        }
+
+        function showRecommendations(totalScore) {
+            var container = document.getElementById("recommendations-list");
+            var html = "";
+            var recommendations = [];
+
+            // Find weakest categories
+            var mainCategories = ["Communication", "Confiance", "Intimité", "Complicité", "Vision commune"];
+            var weakCategories = [];
+
+            for (var i = 0; i < mainCategories.length; i++) {
+                var cat = mainCategories[i];
+                var percentage = (categoryScores[cat].score / categoryScores[cat].max) * 100;
+                if (percentage < 70) {
+                    weakCategories.push({ name: cat, score: percentage });
+                }
+            }
+
+            // Sort by weakest first
+            weakCategories.sort(function(a, b) { return a.score - b.score; });
+
+            // Generate recommendations based on weak areas
+            for (var j = 0; j < Math.min(weakCategories.length, 3); j++) {
+                var category = weakCategories[j].name;
+
+                if (category === "Communication") {
+                    recommendations.push({
+                        icon: "💬",
+                        text: "<strong>Communication Authentique</strong> — Apprenez les techniques de CNV pour exprimer vos besoins sans blesser et écouter vraiment votre partenaire."
+                    });
+                } else if (category === "Confiance") {
+                    recommendations.push({
+                        icon: "💚",
+                        text: "<strong>Transformer la Jalousie</strong> — Comprenez l'origine de vos insécurités et développez une confiance solide et durable."
+                    });
+                } else if (category === "Intimité") {
+                    recommendations.push({
+                        icon: "🔥",
+                        text: "<strong>Raviver Sexualité et Désir</strong> — Redécouvrez le plaisir et l'intimité avec des outils concrets pour sortir de la routine."
+                    });
+                } else if (category === "Complicité") {
+                    recommendations.push({
+                        icon: "🤝",
+                        text: "<strong>Créer son Couple Émancipé</strong> — Reconstruisez votre complicité et créez une relation qui vous ressemble vraiment."
+                    });
+                } else if (category === "Vision commune") {
+                    recommendations.push({
+                        icon: "🌱",
+                        text: "<strong>Couple Émancipé</strong> — Alignez vos visions et construisez ensemble un projet de vie qui vous fait vibrer."
+                    });
+                }
+            }
+
+            // If no weak areas, give general recommendation
+            if (recommendations.length === 0) {
+                recommendations.push({
+                    icon: "✨",
+                    text: "<strong>Continuez à cultiver votre relation</strong> — Même les couples épanouis peuvent bénéficier de nouveaux outils pour maintenir la flamme."
+                });
+            }
+
+            // Build HTML
+            for (var k = 0; k < recommendations.length; k++) {
+                html += "<div class=\"recommendation-item\">";
+                html += "<span class=\"recommendation-icon\">" + recommendations[k].icon + "</span>";
+                html += "<p class=\"recommendation-text\">" + recommendations[k].text + "</p>";
+                html += "</div>";
+            }
+
+            container.innerHTML = html;
+        }
+
+        function restartQuiz() {
+            currentQuestion = 0;
+            answers = [];
+
+            // Reset category scores
+            for (var cat in categoryScores) {
+                categoryScores[cat].score = 0;
+            }
+
+            // Reset UI
+            document.getElementById("results").classList.remove("active");
+            document.getElementById("intro").style.display = "block";
+
+            // Reset selections
+            var options = document.querySelectorAll(".option");
+            for (var i = 0; i < options.length; i++) {
+                options[i].classList.remove("selected");
+            }
+        }
+    </script>
+</body>
+</html>
